@@ -30,6 +30,12 @@ import { useRouter } from "vue-router";
 const router = useRouter();
 const keywords = ref("");
 const title = ref("深圳");
+// const state = ref<{
+//   list?: API.City[];
+// }>({ list: [] });
+const state = ref({
+  list: [] as API.City[],
+});
 const indexList = ref([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
 const onClickLeft = () => {
   router.back();
