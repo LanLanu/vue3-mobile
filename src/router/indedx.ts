@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router";
 import { useStore } from "@/hooks/store";
 const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHistory("/h5/"),
   routes: [
     {
       path: "/",

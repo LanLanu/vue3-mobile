@@ -15,11 +15,12 @@
   // set 1rem = viewWidth / 10
   function setRemUnit() {
     // 增加最大最小限制
-    var clientWidth = document.documentElement.clientWidth;
+    let clientWidth = docEl.clientWidth;
+    clientWidth = clientWidth <= 320 ? 320 : clientWidth;
     clientWidth = clientWidth >= 640 ? 640 : clientWidth;
-    clintWidth = clientWidth <= 320 ? 320 : clientWidth;
+    console.log("aaaa", clientWidth);
     var rem = clientWidth / 10;
-    document.documentElement.style.fontSize = rem + "px";
+    docEl.style.fontSize = rem + "px";
     /**
      * 原生
      * var rem = docEl.clientWidth/ 10;
