@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router";
 import { useStore } from "@/hooks/store";
 const router = createRouter({
-  history: createWebHistory("/h5/"),
+  history: createWebHistory(),
   routes: [
     {
       path: "/",
@@ -35,6 +35,16 @@ const router = createRouter({
           path: "/cinema/:cinemaId/film/:filmId?/:time?",
           name: "cinemaDetail",
           component: () => import("../view/cinema/components/detail.vue"),
+        },
+        {
+          path: "/cinema",
+          name: "cinema",
+          component: () => import("../view/cinema/index.vue"),
+        },
+        {
+          path: "/cinema",
+          name: "cinema",
+          component: () => import("../view/cinema/index.vue"),
         },
         {
           path: "/cinema",

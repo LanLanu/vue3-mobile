@@ -9,10 +9,10 @@ const timeStamp = new Date().getTime();
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const isDEV = mode === "development";
-  console.log(">>>>isProd>", isDEV);
+  console.log(">>>>isDEV>", isDEV);
   return {
     // isDEV ? "./" :
-    base: "/h5/",
+    base: "./",
     plugins: [
       vue(),
       AutoImport({
@@ -47,6 +47,21 @@ export default defineConfig(({ mode }) => {
           target: "http://localhost:3000",
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/custom/, ""),
+        },
+      },
+    },
+    build: {
+      rolldownOptions: {
+        output: {
+          // pdf.js worker 产物默认是 .mjs,但很多生产静态服务器(老 nginx)
+          // 的 MIME 映射表没有 .mjs,会按 application/octet-stream 返回;
+          // 而 pdf.js v6 用的是 ESM module worker,浏览器对 module script
+          // 有严格 MIME 校验,非 JS MIME 直接拒绝执行。
+          // 重命名成 .js 内容不变,任何服务器都能正确服务。
+          assetFileNames: (assetInfo) =>
+            assetInfo.name?.includes("pdf.worker")
+              ? "assets/pdf.worker-[hash].js"
+              : "assets/[name]-[hash].[ext]",
         },
       },
     },

@@ -18,7 +18,9 @@
     "sass": "^1.101.0",
     "swiper": "^12.2.0",
     "vant": "^4.9.24",
+    "vconsole": "^3.15.1",
     "vue": "^3.5.32",
+    "vue-pdf-embed": "^2.1.7",
     "vue-router": "^5.1.0"
   },
   "devDependencies": {

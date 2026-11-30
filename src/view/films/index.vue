@@ -1,46 +1,78 @@
 <template>
   <div class="films-area">
-    <van-list
-      v-model:loading="loading"
-      :finished="finished"
-      finished-text="没有更多了"
-      offset="50"
-      @load="onLoad"
-    >
-      <van-cell v-for="item in list" :key="item" :title="item" />
-    </van-list>
-    <div v-for="item in 20">
-      <h2>电影啊啊{{ item }}</h2>
-    </div>
+    <van-tabs v-model:active="active" sticky>
+      <van-tab title="黄金会员">
+        <div class="vip-area">
+          <RecycleScroller
+            class="list-area"
+            :items="list"
+            :item-size="60"
+            :buffer="4"
+            key-field="id"
+          >
+            <template #default="{ item }">
+              <div class="item-area">
+                <img src="../../assets/VIP.png" alt="" />
+                {{ item.label }}
+              </div>
+            </template>
+          </RecycleScroller>
+        </div>
+      </van-tab>
+      <van-tab title="砖石会员">内容 2</van-tab>
+      <van-tab title="黑钻会员">内容 3</van-tab>
+    </van-tabs>
   </div>
 </template>
 <script setup lang="ts">
 import { ref } from "vue";
-const list = ref<any>([]);
-const loading = ref(false);
-const finished = ref(false);
-const onLoad = () => {
-  // 异步更新数据
-  // setTimeout 仅做示例，真实场景中一般为 ajax 请求
-  setTimeout(() => {
-    for (let i = 0; i < 10; i++) {
-      list.value.push(list.value.length + 1);
-    }
-
-    // 加载状态结束
-    loading.value = false;
-
-    // 数据全部加载完成
-    if (list.value.length >= 40) {
-      finished.value = true;
-    }
-  }, 1000);
-};
+// @ts-ignore
+import RecycleScroller from "@/components/recycleScroller.vue";
+const active = ref(0);
+const list = ref(
+  Array(1000)
+    .fill("")
+    .map((_, index) => ({
+      id: index + 1,
+      label: `当前是第${index + 1}项会员数据`,
+    })),
+);
 </script>
 
 <style scoped lang="scss">
 .films-area {
   height: 100%;
   overflow: auto;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+.vip-area {
+  width: 100%;
+  padding: 16px;
+  box-sizing: border-box;
+  .list-area {
+    height: 1200px;
+    /* 删掉 overflow-y: auto; */
+    .item-area {
+      padding-left: 10px;
+      display: flex;
+      align-items: center;
+      font-size: 26px;
+      height: 100px;
+      box-sizing: border-box;
+      background-color: #fff;
+      img {
+        width: 50px;
+        height: 50px;
+        margin-right: 10px;
+      }
+    }
+  }
+}
+
+.list-area::-webkit-scrollbar {
+  display: none;
 }
 </style>
