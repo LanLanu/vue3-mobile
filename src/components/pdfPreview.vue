@@ -192,7 +192,7 @@ const fetchedBytes = ref(0);
 const errorMsg = ref("");
 // 密码相关的三个状态
 const passwordRequired = ref(false); // 是否弹出密码框
-const wrongPassword = ref(false);    // 上一次输错，提示语不同
+const wrongPassword = ref(false); // 上一次输错，提示语不同
 const passwordInput = ref("");
 // PDF.js 在需要密码时会把 "解密回调" 交给我们。存起来，
 // 用户输完密码后调用它，把密码喂回去继续解析。
@@ -344,6 +344,7 @@ async function loadPdf() {
       if (done) break; // 流读完，出循环
 
       chunks.push(value); // 小块存档
+      console.log(">>>>>value.length", value.length);
       received += value.length; // 累计字节数
       fetchedBytes.value = received; // 显示"已下载 1.2 MB"
 
@@ -541,6 +542,7 @@ onMounted(() => {
   resizeObserver = new ResizeObserver((list) => {
     for (const item of list) {
       bodyWidth.value = item.contentRect.width;
+      console.log(22);
     }
   });
   if (bodyRef.value) resizeObserver.observe(bodyRef.value);

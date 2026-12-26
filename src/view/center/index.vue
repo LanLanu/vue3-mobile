@@ -12,15 +12,22 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { callNative } from "@/utils/nativeBriage";
-const hanldeSkip = () => {
-  callNative("uniNavigateTo", "uniNavigateTo", { url: "/pages/center/center" });
+import { showToast } from "vant";
+const hanldeSkip = async () => {
+  try {
+    await callNative("uniNavigateTo", "uniNavigateTo", {
+      url: "/pages/center/center",
+    });
+  } catch (error: any) {
+    console.log(error);
+  }
 };
 const hanldeSkip1 = async () => {
   try {
     const res = await callNative("getDeviceInfo", "getDeviceInfo");
     console.log("原生返回结果：", JSON.stringify(res));
-  } catch (error) {
-    console.error("调用原生失败：", error);
+  } catch (error: any) {
+    console.error("调用原生失败1：", error);
   }
 };
 </script>

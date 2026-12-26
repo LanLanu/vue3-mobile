@@ -1,3 +1,5 @@
+import { showToast } from "vant";
+
 const callbackMap = new Map();
 let callbackIdPrefix = 0;
 // 超时时间 毫秒
@@ -16,6 +18,7 @@ export function callNative(type, method, params = {}) {
       if (callbackMap.has(callbackId)) {
         console.warn(`[NativeBridge]${method} 调用超时(${CALLBACK_TIMEOUT}ms)`);
         callbackMap.delete(callbackId);
+        showToast(`${method} 调用超时`);
         reject(new Error(`${method} 调用超时`));
       }
     }, CALLBACK_TIMEOUT);
